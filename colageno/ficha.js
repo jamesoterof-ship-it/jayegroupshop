@@ -18,7 +18,7 @@
    del Brain (móvil +52 de 10 dígitos, calle y número, indicaciones, código
    postal, estado, municipio, colonia SEPOMEX y correo al final), pedido al flujo
    pedido-tienda-mx, PayPal en MXN (paypal-orden-mx / paypal-captura-mx), WhatsApp
-   +52 55 9721 9871, paqueterías de Dropi México y sin upsell.
+   +52 55 9771 1388, paqueterías de Dropi México y sin upsell.
    ============================================================ */
 (function () {
   'use strict';
@@ -34,7 +34,7 @@
      (9 digitos, empieza por 9): un numero incompleto es una venta perdida. */
   /* 29-10 MÉXICO: solo México (+52, 10 dígitos), igual que el Brain (TEXTOS.paises en provincias-es.js) */
   var PAISES = (window.TEXTOS && window.TEXTOS.paises) || [['MX', '+52', 10, 'México']];
-  var WA_MX = window.WA_NUM || '525597219871';   /* WhatsApp de México +52 55 9721 9871 */
+  var WA_MX = window.WA_NUM || '525597711388';   /* WhatsApp de México +52 55 9771 1388 */
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
   /* 29-10 MÉXICO: pesos mexicanos con coma de miles ($1,079), sin decimales si son enteros */
@@ -1773,7 +1773,7 @@ contarNumeros();
    queda reemplazado por el mensaje "Pedido recibido", y eso es lo que se
    mira para no molestar a quien ya compro.                                */
 (function () {
-  var WA = 'https://wa.me/' + (window.WA_NUM || '525597219871');   /* 29-10 MÉXICO */
+  var WA = 'https://wa.me/' + (window.WA_NUM || '525597711388');   /* 29-10 MÉXICO */
   var st = document.createElement('style');
   st.textContent =
     '.exit-ov{position:fixed;inset:0;background:rgba(6,9,18,.7);display:grid;place-items:center;z-index:99999;padding:18px;animation:exitfade .2s ease}'

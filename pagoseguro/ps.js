@@ -286,7 +286,7 @@
       + '<li><i>4</i><b>Lo recibes</b><span>En 2 a 5 días hábiles.</span></li>'
       + '</ol>'
       + '<div class="ppContacto"><b>¿Dudas antes de pagar?</b><span>Escríbenos y te atiende una persona.</span>'
-      + '<a href="https://wa.me/525597219871" target="_blank" rel="noopener">WhatsApp +52 55 9721 9871</a>'
+      + '<a href="https://wa.me/525597711388" target="_blank" rel="noopener">WhatsApp +52 55 9771 1388</a>'
       + '<p class="ppDatos">Correo: <a href="mailto:gerencia@jayegroup.com.co">gerencia@jayegroup.com.co</a><br>Despachamos desde la bodega en Gustavo A. Madero, Ciudad de México</p></div>'
       + '<div class="ppLogos"><img src="/img/pago/paypal-texto.svg" alt="PayPal"><img src="/img/pago/visa-claro.svg" alt="Visa"><img src="/img/pago/mastercard-claro.svg" alt="Mastercard"><img src="/img/pago/amex.svg" alt="American Express"></div>';
     return s;
@@ -409,7 +409,7 @@
       + '<h2>5. Cómo se devuelve el dinero</h2>'
       + '<p>Como pagaste con PayPal o con tarjeta a través de PayPal, el reembolso se hace por PayPal, al mismo medio con que pagaste, una vez que recibimos y revisamos el producto.</p>'
       + '<h2>Contacto</h2>'
-      + '<p>WhatsApp: <a href="https://wa.me/525597219871">+52 55 9721 9871</a> · Correo: <a href="mailto:gerencia@jayegroup.com.co">gerencia@jayegroup.com.co</a></p>' },
+      + '<p>WhatsApp: <a href="https://wa.me/525597711388">+52 55 9771 1388</a> · Correo: <a href="mailto:gerencia@jayegroup.com.co">gerencia@jayegroup.com.co</a></p>' },
     envio: { titulo: 'Política de Envíos', html: ''
       + '<h2>1. Cobertura</h2><p>Enviamos a todo México. El envío está incluido en el precio.</p>'
       + '<h2>2. Cuándo sale tu pedido</h2><p>Tu pedido se despacha desde nuestra bodega en Gustavo A. Madero, Ciudad de México, en cuanto se confirma tu pago con PayPal o tarjeta. Sale con envío prioritario.</p>'

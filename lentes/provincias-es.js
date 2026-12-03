@@ -57,7 +57,7 @@ window.PROVINCIAS_ES = [
 ];
 // México: la cobertura la manda MUNICIPIOS_MX (solo municipios con contra entrega en Dropi), no el código postal.
 window.CP_SIN_COBERTURA = [];
-window.WA_NUM = '525597219871';   // WhatsApp de México (+52 55 9721 9871), comprado en Zadarma el 28-10
+window.WA_NUM = '525597711388';   // WhatsApp de México (+52 55 9771 1388), comprado en Zadarma el 28-10
 /* MUNICIPIOS_MX (29-10) */
 /* 29-10 James: el formulario es IGUAL al de Dropi: solo los 664 municipios donde Dropi México acepta CONTRA ENTREGA ("CON RECAUDO" en su catálogo). Estados sin ninguno (Baja California, BCS, Chiapas, Colima, Sonora) no salen en la lista. */
 /* 05-11: lista OFICIAL de Dropi México (planillas Con Recaudo y Pago Anticipado del chat de soporte, todas las transportadoras) */
