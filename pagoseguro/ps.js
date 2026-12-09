@@ -513,5 +513,102 @@
       var MAPA = { 'index.html': '/pagoseguro/', 'reembolso.html': '/pagoseguro/reembolso', 'envio.html': '/pagoseguro/envio', 'terminos.html': '/pagoseguro/terminos' };
       document.querySelectorAll('a[href]').forEach(function (a) { var m = MAPA[a.getAttribute('href')]; if (m) a.setAttribute('href', m); });
     }).catch(function () { location.replace(url); });
+  } else if (PS.modo === 'seguimiento') {
+    /* 09-12-2026 · SIGUE TU PEDIDO (James: «cada tienda debería llevar su página de seguimiento», «tiene que ser acorde a la tienda»,
+       «sí, con el dorado»). Plano: design-system/seguimiento-jaye-mexico-negro-dorado (negro #18181B, fondo #FAFAFA, borde #E4E4E7,
+       gris #475569) con el dorado #d8a52e y las letras de la tienda (Barlow Condensed + Inter), sin efectos.
+       Misma cabecera y pie de la tienda (envio.html). Los estados los guarda n8n leyendo los correos del proveedor:
+       el cliente NUNCA ve la guía ni el proveedor, solo nuestros 7 pasos. */
+    var SEG_API = 'https://n8n-production-8a42.up.railway.app/webhook/seguimiento-mx';
+    var SEG_PASOS = ['Pago recibido', 'Preparando tu pedido', 'Enviado', 'En camino', 'Llegó a México', 'En tu ciudad', 'Entregado'];
+    var SEG_NOTA = ['Ya tenemos tu pago. Gracias por tu compra.', 'Estamos alistando tu paquete.', 'Tu paquete ya salió.',
+      'Tu paquete viene en viaje. Este paso tarda unos días sin novedades: es normal.', 'Tu paquete ya está en México.',
+      'Tu paquete está en tu ciudad y sale a entrega.', 'Tu pedido fue entregado. ¡Que lo disfrutes!'];
+    CSS += '.sgCaja{max-width:560px;margin:0 auto}'
+      + '.sgSub{font:400 16px/1.55 Inter,sans-serif;color:#475569;margin:0 0 18px}'
+      + '.sgForm label{display:block;font:700 14px Inter,sans-serif;color:#18181B;margin:0 0 6px}'
+      + '.sgForm input{display:block;width:100%;box-sizing:border-box;font:500 17px Inter,sans-serif;color:#09090B;background:#FFFFFF;border:1.5px solid #E4E4E7;border-radius:10px;padding:13px 14px;margin:0 0 14px;transition:border-color .2s,box-shadow .2s}'
+      + '.sgForm input:focus{outline:none;border-color:#d8a52e;box-shadow:0 0 0 3px rgba(216,165,46,.28)}'
+      + '.sgBtn{display:block;width:100%;border:0;cursor:pointer;background:#d8a52e;color:#18181B;font:800 20px "Barlow Condensed",Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:14px;border-radius:10px;transition:background .2s}'
+      + '.sgBtn:hover{background:#e8b84a}.sgBtn:focus-visible{outline:3px solid #18181B;outline-offset:2px}'
+      + '.sgBtn[disabled]{opacity:.6;cursor:wait}'
+      + '.sgError{font:600 15px/1.45 Inter,sans-serif;color:#DC2626;background:#FFFFFF;border:1.5px solid #DC2626;border-radius:10px;padding:12px 14px;margin:0}'
+      + '.sgRes{margin-top:22px}'
+      + '.sgHoy{background:#18181B;border-radius:12px;padding:18px 16px}'
+      + '.sgHoy small{display:block;font:500 13.5px Inter,sans-serif;color:#E4E4E7}'
+      + '.sgHoy b{display:block;font:800 30px/1.1 "Barlow Condensed",Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#d8a52e;margin:5px 0 4px}'
+      + '.sgHoy span{display:block;font:600 15px Inter,sans-serif;color:#FFFFFF}'
+      + '.sgLinea{list-style:none;padding:18px 16px 16px;margin:14px 0 0;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px}'
+      + '.sgLinea li{position:relative;padding:0 0 20px 44px;margin:0}'
+      + '.sgLinea li::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:#E4E4E7}'
+      + '.sgLinea li:last-child{padding-bottom:0}.sgLinea li:last-child::before{display:none}'
+      + '.sgLinea i{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;box-sizing:border-box;border:2px solid #E4E4E7;background:#FAFAFA;font:800 15px Inter,sans-serif;font-style:normal;color:#18181B;display:flex;align-items:center;justify-content:center}'
+      + '.sgLinea b{display:block;font:700 16px/28px Inter,sans-serif;color:#475569}'
+      + '.sgLinea span{display:block;font:400 14px/1.45 Inter,sans-serif;color:#475569}'
+      + '.sgLinea li.ok i{background:#d8a52e;border-color:#d8a52e}.sgLinea li.ok b{color:#18181B}.sgLinea li.ok::before{background:#d8a52e}'
+      + '.sgLinea li.hoy i{background:#18181B;border-color:#18181B;color:#d8a52e;box-shadow:0 0 0 4px rgba(216,165,46,.35)}.sgLinea li.hoy b{color:#09090B}'
+      + '.sgAyuda{font:500 14.5px Inter,sans-serif;color:#475569;text-align:center;margin:22px 0 0}'
+      + '.sgAyuda a{color:#18181B;font-weight:700;text-decoration:underline;cursor:pointer}';
+    var segEl = function (tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+    var segPintar = function (r) {
+      var res = document.getElementById('sgRes'); res.innerHTML = '';
+      var paso = Math.max(0, Math.min(SEG_PASOS.length - 1, parseInt(r.paso, 10) || 0));
+      var fin = paso === SEG_PASOS.length - 1;
+      var hoy = segEl('div', 'sgHoy');
+      hoy.appendChild(segEl('small', '', 'Pedido ' + r.pedido + (r.producto ? ' · ' + r.producto : '')));
+      hoy.appendChild(segEl('b', '', SEG_PASOS[paso]));
+      if (!fin && r.llega) hoy.appendChild(segEl('span', '', 'Llega ' + r.llega));
+      res.appendChild(hoy);
+      var ul = segEl('ol', 'sgLinea');
+      SEG_PASOS.forEach(function (nombre, i) {
+        var li = segEl('li', i < paso || fin ? 'ok' : i === paso ? 'hoy' : '');
+        li.appendChild(segEl('i', '', i < paso || fin ? '✓' : i === paso ? '●' : ''));
+        li.appendChild(segEl('b', '', nombre));
+        var f = r.fechas && r.fechas[i];
+        if (i === paso) li.appendChild(segEl('span', '', (f ? f + ' · ' : '') + SEG_NOTA[i]));
+        else if (i < paso && f) li.appendChild(segEl('span', '', f));
+        ul.appendChild(li);
+      });
+      res.appendChild(ul);
+    };
+    var segError = function (t) { var res = document.getElementById('sgRes'); res.innerHTML = ''; res.appendChild(segEl('p', 'sgError', t)); };
+    var segBuscar = function (e) {
+      if (e) e.preventDefault();
+      var ped = document.getElementById('sgPedido').value.trim().toUpperCase();
+      var tel = document.getElementById('sgTel').value.split('').filter(function (ch) { return ch >= '0' && ch <= '9'; }).join('');
+      if (!ped) return segError('Escribe tu número de pedido. Lo encuentras en el mensaje que te mandamos al pagar.');
+      if (tel.length < 10) return segError('Escribe el teléfono de 10 dígitos con el que hiciste tu pedido.');
+      var btn = document.getElementById('sgBtn'); btn.disabled = true; btn.textContent = 'Buscando…';
+      fetch(SEG_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pedido: ped, telefono: tel.slice(-10) }) })
+        .then(function (x) { return x.json(); })
+        .then(function (r) {
+          if (r && r.ok) segPintar(r);
+          else segError('No encontramos un pedido con esos datos. Revisa el número de pedido y el teléfono, o escríbenos y lo buscamos contigo.');
+        })
+        .catch(function () { segError('No pudimos consultar tu pedido en este momento. Intenta de nuevo en unos minutos.'); })
+        .then(function () { btn.disabled = false; btn.textContent = 'Ver mi pedido'; });
+    };
+    montar('/envio.html', function (h) {
+      var d = document.createElement('div'); d.innerHTML = h;
+      var m = d.querySelector('main.legal-body');
+      if (m) m.innerHTML = '<div class="sgCaja"><h1>Sigue tu pedido</h1>'
+        + '<p class="sgSub">Escribe tu número de pedido y tu teléfono para ver dónde va tu paquete.</p>'
+        + '<form class="sgForm" id="sgForm" novalidate>'
+        + '<label for="sgPedido">Número de pedido</label><input id="sgPedido" autocomplete="off" autocapitalize="characters" placeholder="JG-10254">'
+        + '<label for="sgTel">Teléfono</label><input id="sgTel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="55 1234 5678">'
+        + '<button class="sgBtn" id="sgBtn" type="submit">Ver mi pedido</button></form>'
+        + '<div class="sgRes" id="sgRes" aria-live="polite"></div>'
+        + '<p class="sgAyuda">¿Dudas con tu pedido? <a href="https://wa.me/525597711388">Escríbenos por WhatsApp</a></p></div>';
+      return d.innerHTML;
+    }, null, function () {
+      document.title = 'Sigue tu pedido | Jaye Group México · Pago seguro';
+      limpiarTextos();
+      var MAPA2 = { 'index.html': '/pagoseguro/', 'reembolso.html': '/pagoseguro/reembolso', 'envio.html': '/pagoseguro/envio', 'terminos.html': '/pagoseguro/terminos' };
+      document.querySelectorAll('a[href]').forEach(function (a) { var m = MAPA2[a.getAttribute('href')]; if (m) a.setAttribute('href', m); });
+      document.getElementById('sgForm').addEventListener('submit', segBuscar);
+      /* el enlace que le llega al cliente trae ?pedido=JG-… (nunca el teléfono) */
+      var q = location.search.split('pedido=')[1];
+      if (q) document.getElementById('sgPedido').value = decodeURIComponent(q.split('&')[0]).slice(0, 20);
+    }).catch(function () { location.replace('/pagoseguro/envio'); });
   }
 })();
