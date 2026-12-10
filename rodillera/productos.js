@@ -89,7 +89,7 @@ window.PAGINA = {
     ['¿Sirve si tengo una lesión?', 'Es un apoyo para la rodilla, no un tratamiento médico. Si tienes una lesión o una indicación de tu doctor, consúltalo con él.'],
     ['¿Cómo pago?', 'Contra entrega: pagas en efectivo al repartidor cuando recibes el paquete. Si prefieres, pagas ahora con tarjeta con 10 % de descuento y entrega prioritaria.'],
     ['¿A dónde envían y cuánto tarda?', 'A todo México, sin costo de envío. Entre 2 y 5 días hábiles según tu ciudad.'],
-    ['¿Tiene garantía?', 'Sí: 30 días de garantía de satisfacción. Si no quedas conforme, te devolvemos tu dinero.'],
+    ['¿Tiene garantía?', 'Sí: si llega dañado, con defecto o no es lo que describe la página, te lo cambiamos o te devolvemos tu dinero. Avísanos dentro de las 48 horas siguientes a la entrega, con una foto.'],
   ],
   porque: { rotulo: 'Por qué la quieres', titulo: 'Rodillera con resortes, el par', lista: [
     'Resortes de acero que acompañan a la rodilla al estirar la pierna',

@@ -98,6 +98,8 @@
     [/Paga al recibir o con tarjeta y ahorra 10 %/g, 'Pago seguro con PayPal o tarjeta'],
     [/^10 % de descuento$/, 'Entrega prioritaria'],
     [/^−10( | )?%$/, 'PayPal'],
+    [/^48 h$/, '30'],
+    [/^para avisar si llega dañado o distinto$/, 'días de garantía de fábrica'],
     [/^Devolución 100 ?%$/, '30 días de garantía'],
     [/^Sin preguntas$/, 'Cambio sin costo']
   ];
@@ -259,6 +261,7 @@
     var T = window.TEXTOS = window.TEXTOS || {};
     T.selloArriba = 'GARANTÍA'; T.selloAbajo = 'DE FÁBRICA';
     T.garTit = 'Compra protegida';
+    T.selloNum = '30'; T.dias = 'DÍAS';
     T.garTxt = 'Tienes <b>30 días de garantía por defecto de fábrica</b>. Si llega dañado, en mal estado o distinto a lo que pediste, te lo cambiamos sin costo.';
     T.garChips = ['30 días de garantía', 'Envío gratis', 'Pago seguro con PayPal'];
   }

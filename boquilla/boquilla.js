@@ -75,7 +75,7 @@
     + '<img class="bq-packs" src="img/boq-packs.webp?v=1" alt="Paquetes de 1, 2 y 3 boquillas" loading="lazy" width="720" height="720" data-rev>'
     + '<div id="mxResFicha"></div>'
     + '<div class="bq-faq"><h3 class="bq-kin" data-kin>Lo que nos preguntan</h3>' + P.preguntas.map(function (q) { return '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join('') + '</div>'
-    + '<ul class="bq-garantias" data-rev><li><b>$0</b>de envío a todo México</li><li><b>2 a 5</b>días hábiles</li><li><b>30</b>días de garantía</li><li><b>Al recibir</b>pagas en efectivo</li></ul>'
+    + '<ul class="bq-garantias" data-rev><li><b>$0</b>de envío a todo México</li><li><b>2 a 5</b>días hábiles</li><li><b>48 h</b>para avisar si llega mal</li><li><b>Al recibir</b>pagas en efectivo</li></ul>'
     /* 06-11 James: "falta la sección de cómo entregamos, revísala en las demás páginas" (cebo y NAD+: "Con quién se despacha") */
     + '<div class="bq-despacho"><h3 class="bq-kin" data-kin>Con quién se despacha</h3><div class="bq-despacho__g" data-rev>'
     + '<div><img src="img/logos/veloces.webp" alt="Veloces" loading="lazy"><b>Veloces</b><span>Entrega a domicilio</span></div>'

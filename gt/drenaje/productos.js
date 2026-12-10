@@ -77,7 +77,7 @@ window.PRODUCTOS = [
 /* preguntas de despacho y pago de Guatemala (las 4 primeras van debajo de las del producto, como en Chile) */
 window.PREGUNTAS = [
   { q: '¿Cuándo me llega?', a: 'Normalmente entre 2 y 5 días hábiles, según tu municipio. Te escribimos por WhatsApp para confirmar tu pedido y coordinar la entrega.' },
-  { q: '¿Tiene garantía?', a: 'Sí. Si te llega dañado o distinto, te lo cambiamos. Y puedes retractarte dentro de los 5 días hábiles siguientes a la entrega, con el producto sin uso y en su empaque original. Revisa la Política de cambios y devoluciones.' },
+  { q: '¿Tiene garantía?', a: 'Sí. Si llega dañado, con defecto de fábrica o distinto a lo descrito en la página, te lo cambiamos o te devolvemos el dinero. Avísanos dentro de las 48 horas siguientes a la entrega, con una foto. Revisa la Política de cambios y devoluciones.' },
   { q: '¿Cómo pago?', a: 'Pagas en efectivo cuando recibes el producto en tu dirección. Si prefieres, pagas ahora con tarjeta y ahorras un 10 %.' },
   { q: '¿Llegan a mi municipio?', a: 'Enviamos a toda Guatemala. Elige tu departamento y tu municipio en el formulario; si es una zona lejana puede tardar un poco más.' },
 ];

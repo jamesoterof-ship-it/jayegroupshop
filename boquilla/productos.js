@@ -111,7 +111,7 @@ window.PAGINA = {
     ['¿Qué tan fuerte sale el chorro?', 'La boquilla concentra el agua en un chorro potente. La fuerza también depende de la presión del agua de tu casa.'],
     ['¿Cómo pago?', 'Contra entrega: pagas en efectivo al repartidor cuando recibes el paquete. Si prefieres, pagas ahora con tarjeta con 10 % de descuento y entrega prioritaria.'],
     ['¿A dónde envían y cuánto tarda?', 'A todo México, sin costo de envío. Entre 2 y 5 días hábiles según tu ciudad.'],
-    ['¿Tiene garantía?', 'Sí: 30 días de garantía de satisfacción. Si no quedas conforme, te devolvemos tu dinero.'],
+    ['¿Tiene garantía?', 'Sí: si llega dañado, con defecto o no es lo que describe la página, te lo cambiamos o te devolvemos tu dinero. Avísanos dentro de las 48 horas siguientes a la entrega, con una foto.'],
   ],
   cierre: [
     'Boquilla de metal con conector de latón',

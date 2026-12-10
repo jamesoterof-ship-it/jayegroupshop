@@ -45,7 +45,7 @@ window.TEXTOS = {
   resDatos: [
     ['2 a 5', 'días hábiles de entrega'],
     ['$0', 'de envío a todo México'],
-    ['30', 'días de garantía de satisfacción'],
+    ['48 h', 'para avisar si llega dañado o distinto'],
     ['$0', 'por adelantado: pagas al recibir'],
   ],
 };

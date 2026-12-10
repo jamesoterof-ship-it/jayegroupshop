@@ -88,7 +88,7 @@
 
   /* 10 · LO QUE TE GARANTIZAMOS */
   html.push(sec('mx-nums', cap('Lo que te garantizamos') + '<h2 data-rev>Sin letra pequeña</h2><div class="mx-nums__g">'
-    + [['2 a 5', 'días hábiles de entrega'], ['$0', 'de envío a todo México'], ['30', 'días de garantía de satisfacción'], ['$0', 'por adelantado: pagas al recibir']]
+    + [['2 a 5', 'días hábiles de entrega'], ['$0', 'de envío a todo México'], ['48 h', 'para avisar si llega dañado o distinto'], ['$0', 'por adelantado: pagas al recibir']]
       .map(function (n) { return '<div data-rev><b>' + n[0] + '</b><span>' + n[1] + '</span></div>'; }).join('') + '</div>'));
 
   /* 11 · COMPARACIÓN */
@@ -105,8 +105,8 @@
     + '<button type="button" class="mx-btn mx-btn--sec mx-btn--ancho" id="mxMas">Ver más opiniones</button></div>'));
 
   /* 13 · GARANTÍA */
-  html.push(sec('', '<div class="mx-garantia" data-rev><div class="mx-sello"><b>30</b><span>días</span></div><h2>Garantía de satisfacción</h2>'
-    + '<p>Si no quedas conforme, te devolvemos tu dinero dentro de los primeros 30 días. Sin preguntas.</p><div class="mx-chips2"><span>Devolución 100 %</span><span>Sin preguntas</span><span>Pago al recibir</span></div></div>'));
+  html.push(sec('', '<div class="mx-garantia" data-rev><div class="mx-sello"><b>48</b><span>horas</span></div><h2>Garantía del producto</h2>'
+    + '<p>Si tu pedido llega dañado, con defecto de fábrica o no es lo que describe esta página, lo cambiamos o te devolvemos tu dinero. Avísanos dentro de las 48 horas siguientes a la entrega, con una foto.</p><div class="mx-chips2"><span>Cambio o devolución</span><span>Aviso en 48 horas</span><span>Pago al recibir</span></div></div>'));
 
   /* 14 · EL CAMBIO / ANTES Y DESPUÉS (las palabras ANTES y DESPUÉS en HTML, nunca dentro de la imagen) */
   var B = P.cambio;
