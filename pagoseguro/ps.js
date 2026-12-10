@@ -455,7 +455,27 @@
         cadena = cadena.then(function () { if (antesDe) antesDe(s.getAttribute('src') || ''); return cargarScript(s); });
       });
       return cadena;
-    }).then(function () { if (despues) despues(); });
+    }).then(function () { if (despues) despues(); enlaceSeguimiento(); });
+  }
+
+  /* 09-12-2026 · enlace a SIGUE TU PEDIDO en toda la tienda de pago seguro (James: «no veo nada que indique darle clic para hacer seguimiento»):
+     una franja negra con dorado debajo de la cabecera y el «Seguir mi pedido» del pie, que antes iba a la política de envíos. */
+  function enlaceSeguimiento() {
+    var destino = '/pagoseguro/seguimiento/';
+    document.querySelectorAll('footer a').forEach(function (a) {
+      if ((a.textContent || '').trim() === 'Seguir mi pedido') a.setAttribute('href', destino);
+    });
+    var peg = document.getElementById('pegado');
+    if (!peg || document.getElementById('psSeg')) return;
+    var f = document.createElement('a');
+    f.id = 'psSeg'; f.href = destino;
+    f.setAttribute('style', "display:block;background:#18181B;color:#fff;text-align:center;text-decoration:none;padding:11px 14px;font-family:'Barlow Condensed','Inter',sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase");
+    f.appendChild(document.createTextNode('¿Ya compraste? '));
+    var b = document.createElement('span');
+    b.setAttribute('style', 'color:#d8a52e;text-decoration:underline;text-underline-offset:3px');
+    b.textContent = 'Sigue tu pedido aquí';
+    f.appendChild(b);
+    peg.parentNode.insertBefore(f, peg.nextSibling);
   }
 
   /* con <base> un "#ancla" saltaría a otra página: se queda en esta */
