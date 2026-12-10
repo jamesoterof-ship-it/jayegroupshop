@@ -538,7 +538,9 @@
        «sí, con el dorado»). Plano: design-system/seguimiento-jaye-mexico-negro-dorado (negro #18181B, fondo #FAFAFA, borde #E4E4E7,
        gris #475569) con el dorado #d8a52e y las letras de la tienda (Barlow Condensed + Inter), sin efectos.
        Misma cabecera y pie de la tienda (envio.html). Los estados los guarda n8n leyendo los correos del proveedor:
-       el cliente NUNCA ve la guía ni el proveedor, solo nuestros 7 pasos. */
+       el cliente NUNCA ve la guía ni el proveedor, solo nuestros pasos.
+       09-12 (James: «ese estado de que llegó al país no está bien, tenemos que quitar eso»): el paso 4 (llegada al país) NO se muestra;
+       mientras el pedido está ahí el cliente sigue viendo «En camino». Por dentro los pasos siguen siendo 7. */
     var SEG_API = 'https://n8n-production-8a42.up.railway.app/webhook/seguimiento-mx';
     var SEG_PASOS = ['Pago recibido', 'Preparando tu pedido', 'Enviado', 'En camino', 'Llegó a México', 'En tu ciudad', 'Entregado'];
     var SEG_NOTA = ['Ya tenemos tu pago. Gracias por tu compra.', 'Estamos alistando tu paquete.', 'Tu paquete ya salió.',
@@ -574,6 +576,7 @@
       var res = document.getElementById('sgRes'); res.innerHTML = '';
       var paso = Math.max(0, Math.min(SEG_PASOS.length - 1, parseInt(r.paso, 10) || 0));
       var fin = paso === SEG_PASOS.length - 1;
+      if (paso === 4) paso = 3;
       var hoy = segEl('div', 'sgHoy');
       hoy.appendChild(segEl('small', '', 'Pedido ' + r.pedido + (r.producto ? ' · ' + r.producto : '')));
       hoy.appendChild(segEl('b', '', SEG_PASOS[paso]));
@@ -581,6 +584,7 @@
       res.appendChild(hoy);
       var ul = segEl('ol', 'sgLinea');
       SEG_PASOS.forEach(function (nombre, i) {
+        if (i === 4) return;
         var li = segEl('li', i < paso || fin ? 'ok' : i === paso ? 'hoy' : '');
         li.appendChild(segEl('i', '', i < paso || fin ? '✓' : i === paso ? '●' : ''));
         li.appendChild(segEl('b', '', nombre));
