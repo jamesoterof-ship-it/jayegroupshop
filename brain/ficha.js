@@ -756,7 +756,7 @@
     var datos = T.resDatos || [
       ['24-48 h', 'de entrega en la península'],
       ['0 €', 'de gastos de envío'],
-      ['48 h', 'para avisar si llega dañado o distinto'],   /* 03-10 James: opción 2, como la competencia (Vigoshop 90, Sconto 60, Zayu 30) */
+      ['30 días', 'de garantía del producto'],   /* 03-10 James: opción 2, como la competencia (Vigoshop 90, Sconto 60, Zayu 30) */
       /* 29-09 · antes: ['3', 'años de garantía legal']. James: los 3 años NO se
          anuncian en las páginas de venta (solo en las legales). */
       /* 02-10 · solo si el producto tiene "Paga ahora": el sellador sale solo contra reembolso */
@@ -795,7 +795,7 @@
      Se dicen las dos cosas y no se promete nada que no podamos cumplir. */
   function seccionGarantia() {
     return '<section class="bloque gar-sec">'
-      + '<div class="gseal"><svg viewBox="0 0 220 220" aria-label="Garantía del producto">'
+      + '<div class="gseal"><svg viewBox="0 0 220 220" aria-label="Garantía de 30 días">'
       + '<defs><radialGradient id="gs" cx="0.34" cy="0.28" r="0.95">'
       + '<stop offset="0" stop-color="#f9ecb8"/><stop offset="0.38" stop-color="#e6c65a"/>'
       + '<stop offset="0.68" stop-color="#c9a227"/><stop offset="1" stop-color="#8f741c"/></radialGradient>'
@@ -806,12 +806,12 @@
       + '<circle cx="110" cy="110" r="84" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="1.5 6" stroke-linecap="round"/>'
       + '<text font-family="Inter,sans-serif" font-weight="700" font-size="14.5" letter-spacing="2.4" fill="#fff"><textPath href="#gt" startOffset="50%" text-anchor="middle">' + t('selloArriba', 'GARANTÍA') + '</textPath></text>'
       + '<text font-family="Inter,sans-serif" font-weight="700" font-size="12.5" letter-spacing="1.8" fill="#fff"><textPath href="#gb" startOffset="50%" text-anchor="middle">' + t('selloAbajo', 'DEL PRODUCTO') + '</textPath></text>'
-      + '<text x="110" y="105" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="46" fill="#fff">' + t('selloNum', '48') + '</text>'
-      + '<text x="110" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" letter-spacing="3" fill="#fff">' + t('dias', 'HORAS') + '</text>'
+      + '<text x="110" y="105" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="46" fill="#fff">' + t('selloNum', '30') + '</text>'
+      + '<text x="110" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" letter-spacing="3" fill="#fff">' + t('dias', 'DÍAS') + '</text>'
       + '</svg></div>'
       + '<h2 class="tit2">' + t('garTit', 'Compras sin riesgo') + '</h2>'
-      + '<p class="sub2">' + t('garTxt', 'Si tu pedido llega dañado, con defecto de fábrica o no es lo que describe esta página, lo cambiamos o te devolvemos tu dinero. Avísanos dentro de las 48 horas siguientes a la entrega, con una foto.') + '</p>'
-      + '<div class="gar-chips">' + (T.garChips || ['Cambio o devolución', 'Aviso en 48 horas', 'Pagas al recibir']).map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>'
+      + '<p class="sub2">' + t('garTxt', 'Te garantizamos que tu producto cumple con todo lo que te mostramos en esta página. Si no funciona como aquí se describe, te lo cambiamos por uno nuevo sin costo, dentro de los 30 días siguientes a la entrega. Y si llega dañado por el envío o no es lo que pediste, avísanos en las primeras 48 horas, con una foto, y te lo reponemos.') + '</p>'
+      + '<div class="gar-chips">' + (T.garChips || ['Cambio sin costo', '30 días de garantía', 'Pagas al recibir']).map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>'
       + '<p class="sub2" style="font-size:14px;opacity:.75;margin-top:10px">' + t('garPie', 'Para usar la garantía basta con escribirnos a ') + CORREO + t('garPie2', ' o por WhatsApp.') + '</p>'
       + (T.livroReclamacoes ? '<p class="sub2" style="font-size:14px;margin-top:10px"><a href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener">Livro de Reclamações Eletrónico</a></p>' : '')
       + '</section>';

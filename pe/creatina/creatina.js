@@ -104,7 +104,7 @@
   html.push('<section class="cr-sec cr-sec--verde" aria-labelledby="crGar"><div class="cr-in">' + rot('Compra sin riesgo') + tit('Así te lo enviamos', 'crGar')
     + '<ul class="cr-numeros">' + P.garantias.map(function (x) { return '<li data-cr><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</li>'; }).join('') + '</ul>'
     + (P.promoImg ? '<figure class="cr-img" data-cr><img src="' + esc(P.promoImg) + '" alt="Repartidor entregando el pedido; pagas al recibir y el envío es gratis a todo el Perú" loading="lazy" width="900" height="900"></figure>' : '')
-    + '<p class="cr-txt">Si te llega dañado o distinto, escríbenos dentro de las 48 horas con una foto y lo solucionamos sin costo para ti.</p></div></section>');
+    + '<p class="cr-txt">Te garantizamos que tu producto cumple con todo lo que te mostramos en esta página. Si no funciona como aquí se describe, te lo cambiamos por uno nuevo sin costo, dentro de los 30 días siguientes a la entrega. Y si llega dañado por el envío o no es lo que pediste, avísanos en las primeras 48 horas, con una foto, y te lo reponemos.</p></div></section>');
 
   /* 6b · OPINIONES: el MISMO molde que las demás páginas (lentes/ficha.js → #mxResFicha de /_mx-pagina.css):
      título con estrellas, nota grande, barras por estrella, botón "Escribir una reseña", lista de 4 + "Ver más" y carrusel.

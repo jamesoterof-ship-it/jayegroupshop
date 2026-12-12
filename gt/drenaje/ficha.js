@@ -417,7 +417,7 @@
     + '<div class="sello"><div class="nom">Toda Guatemala</div><small>Cobertura nacional</small></div>'
     + '<div class="sello"><div class="nom">A domicilio</div><small>Entrega en tu dirección</small></div>'
     + '<div class="sello"><div class="nom">Pago al recibir</div><small>Pagas cuando el producto está en tus manos</small></div>'
-    + '<div class="sello"><div class="nom">Garantía</div><small>Cambio o devolución si llega mal</small></div>'
+    + '<div class="sello"><div class="nom">Garantía</div><small>Cambio sin costo por 30 días</small></div>'
     + '</div></section>';
 
   /* ---------- 9 · te puede interesar ---------- */
@@ -513,7 +513,7 @@
     var datos = [
       ['Q0', 'de envío, a toda Guatemala'],
       ['2 a 5', 'días hábiles hasta tu casa', true],
-      ['48 h', 'para avisar si llega dañado o distinto'],
+      ['30 días', 'de garantía del producto'],
       ['10 %', 'menos si pagas con tarjeta'],
     ];
     return '<section class="bloque res-sec" data-rv><span class="eyebrow">Tu compra</span>'
@@ -540,7 +540,7 @@
   function seccionGarantia() {
     return '<section class="bloque gar-sec">'
       /* GT: política de Guatemala (/gt/reembolso.html): cambio si llega con falla y retracto de 5 días hábiles. Sin "30 días". */
-      + '<div class="gseal"><svg viewBox="0 0 220 220" aria-label="Garantía del producto">'
+      + '<div class="gseal"><svg viewBox="0 0 220 220" aria-label="Garantía de 30 días">'
       + '<defs><radialGradient id="gs" cx="0.34" cy="0.28" r="0.95">'
       + '<stop offset="0" stop-color="#f9ecb8"/><stop offset="0.38" stop-color="#e6c65a"/>'
       + '<stop offset="0.68" stop-color="#c9a227"/><stop offset="1" stop-color="#8f741c"/></radialGradient>'
@@ -550,13 +550,13 @@
       + '<ellipse cx="86" cy="72" rx="46" ry="26" fill="#fff" opacity="0.28"/>'
       + '<circle cx="110" cy="110" r="84" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="1.5 6" stroke-linecap="round"/>'
       + '<text font-family="Inter,sans-serif" font-weight="700" font-size="14.5" letter-spacing="2.4" fill="#fff"><textPath href="#gt" startOffset="50%" text-anchor="middle">COMPRA SEGURA</textPath></text>'
-      + '<text font-family="Inter,sans-serif" font-weight="700" font-size="12.5" letter-spacing="1.8" fill="#fff"><textPath href="#gb" startOffset="50%" text-anchor="middle">CAMBIO O DEVOLUCIÓN</textPath></text>'
-      + '<text x="110" y="105" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="46" fill="#fff">48</text>'
-      + '<text x="110" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" letter-spacing="3" fill="#fff">HORAS</text>'
+      + '<text font-family="Inter,sans-serif" font-weight="700" font-size="12.5" letter-spacing="1.8" fill="#fff"><textPath href="#gb" startOffset="50%" text-anchor="middle">CAMBIO SIN COSTO</textPath></text>'
+      + '<text x="110" y="105" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="46" fill="#fff">30</text>'
+      + '<text x="110" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" letter-spacing="3" fill="#fff">DÍAS</text>'
       + '</svg></div>'
-      + '<h2 class="tit2">Garantía del producto</h2>'
-      + '<p class="sub2">Si tu pedido llega dañado, con defecto de fábrica o no es lo que describe esta página, lo cambiamos o te devolvemos tu dinero. Avísanos dentro de las 48 horas siguientes a la entrega, con una foto.</p>'
-      + '<div class="gar-chips"><span>Cambio o devolución</span><span>Aviso en 48 horas</span><span>Pago al recibir</span></div>'
+      + '<h2 class="tit2">Garantía de 30 días</h2>'
+      + '<p class="sub2">Te garantizamos que tu producto cumple con todo lo que te mostramos en esta página. Si no funciona como aquí se describe, te lo cambiamos por uno nuevo sin costo, dentro de los 30 días siguientes a la entrega. Y si llega dañado por el envío o no es lo que pediste, avísanos en las primeras 48 horas, con una foto, y te lo reponemos.</p>'
+      + '<div class="gar-chips"><span>Cambio sin costo</span><span>30 días de garantía</span><span>Pago al recibir</span></div>'
       + '</section>';
   }
 

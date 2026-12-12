@@ -67,7 +67,7 @@ window.PAGINA = {
     ['¿La puedo tomar si tengo alguna condición de salud?', 'Si tienes una enfermedad, estás embarazada, das de lactar o tomas medicamentos, consulta antes con tu médico. No apto para menores de edad.'],
     ['¿Cómo pago?', 'Contra entrega: pagas en efectivo cuando recibes el paquete. Si prefieres, pagas ahora con tarjeta, con 10 % de descuento y entrega prioritaria.'],
     ['¿A dónde envían y cuánto tarda?', 'A todo el Perú, sin costo de envío. El despacho tarda de 2 a 5 días según tu ciudad.'],
-    ['¿Y si llega mal?', 'Si te llega dañado o distinto, escríbenos dentro de las 48 horas con una foto y lo solucionamos sin costo para ti.'] ],
+    ['¿Y si llega mal?', 'Te garantizamos que tu producto cumple con todo lo que te mostramos en esta página. Si no funciona como aquí se describe, te lo cambiamos por uno nuevo sin costo, dentro de los 30 días siguientes a la entrega. Y si llega dañado por el envío o no es lo que pediste, avísanos en las primeras 48 horas, con una foto, y te lo reponemos.'] ],
   cierre: { rotulo: 'Sube de nivel', titulo: 'Pide tu Beast Bites hoy', lista: [
     'Creatina en gomitas sabor frambuesa azul',
     'Sin polvo, sin shaker, sin grumos',

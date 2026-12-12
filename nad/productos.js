@@ -113,7 +113,7 @@ window.PAGINA = {
     ['¿Quién no debería tomarlo?', 'No se recomienda para menores de edad, embarazadas ni mujeres que están amamantando, ni a quien toma medicamentos, salvo indicación de un profesional de la salud.'],
     ['¿Cómo pago?', 'Contra entrega: pagas en efectivo al repartidor cuando recibes el paquete. Si prefieres, pagas ahora con tarjeta con 10 % de descuento y entrega prioritaria.'],
     ['¿A dónde envían y cuánto tarda?', 'A todo México, sin costo de envío. Entre 2 y 5 días hábiles según tu ciudad.'],
-    ['¿Tiene garantía?', 'Sí: si llega dañado, con defecto o no es lo que describe la página, te lo cambiamos o te devolvemos tu dinero. Avísanos dentro de las 48 horas siguientes a la entrega, con una foto.'],
+    ['¿Tiene garantía?', 'Sí, 30 días: te garantizamos que funciona como lo describe esta página; si no, te lo cambiamos sin costo. Si llega dañado por el envío o no es lo que pediste, avísanos en las primeras 48 horas, con una foto, y te lo reponemos.'],
   ],
   cierre: [
     'NAD+ con resveratrol, CoQ10, D-ribosa y PQQ',
