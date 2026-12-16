@@ -18,7 +18,7 @@
 })();
 </script>
 <script>/* 16-12: SMS/correo a clientes de página SIN WhatsApp → /?t=<id>-<clave> va a la confirmación del pedido (n8n conf-enlace-7c41). Sin ?t= no hace nada. */
-(function(){var m=/[?&]t=([0-9]+-[0-9a-f]{6})/.exec(location.search);if(m)location.replace("https://n8n-production-8a42.up.railway.app/webhook/conf-enlace-7c41?v="+m[1]);})();</script>
+(function(){var m=/[?&]t=([0-9]+-[0-9a-f]{6})/.exec(location.search);if(m){var a=/[?&]a=(si|cambio)\b/.exec(location.search);location.replace("https://n8n-production-8a42.up.railway.app/webhook/conf-enlace-7c41?v="+m[1]+(a?"&a="+a[1]:""));}})();</script>
 <meta name="facebook-domain-verification" content="k5ow7eqv1klyo3wyc2poxwvi2e7rxc" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jaye Group México · Envío gratis y pago contra entrega</title>
