@@ -208,6 +208,9 @@ body.mx-p.p-cep {
 .cp-fijo a { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: #8B5CF6; color: #000000; text-decoration: none;
   font: 700 16px/1 'Josefin Sans', sans-serif; text-transform: uppercase; letter-spacing: .05em; box-shadow: 0 10px 26px rgba(131,24,67,.3); }
 .cp-fijo--ver { transform: none; }
+/* 18-12 James «¿dónde está el botón de WhatsApp?»: la regla de la tienda lo apaga cuando se activa la barra de la ficha
+   (body:has(.stickycta.show) .wa), que en México va escondida; aquí queda siempre visible, al lado de «Lo quiero». */
+body.p-cep a.wa { opacity: 1 !important; pointer-events: auto !important; z-index: 41; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-rev] { opacity: 1; transform: none; transition: none; }

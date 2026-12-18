@@ -231,6 +231,21 @@
       Array.prototype.forEach.call(puntos.children, function (p, k) { p.classList.toggle('on', k === i); });
     };
     pista.addEventListener('scroll', marcar, { passive: true }); marcar();
+
+    /* 18-12 James «esta sección debe tener movimiento propio»: la pista avanza sola una foto cada 3,2 s mientras está en
+       pantalla; al llegar a la última vuelve a la primera. Si la persona la toca o la arrastra, se detiene 6 s y sigue. */
+    if (!calma) {
+      var enVista = false, quieta = 0, paso = function () {
+        if (!enVista || Date.now() < quieta || document.hidden) return;
+        var fig = pista.querySelector('.cp-escena'); if (!fig) return;
+        var ancho = fig.offsetWidth + 14, fin = pista.scrollWidth - pista.clientWidth - 4;
+        pista.scrollTo({ left: pista.scrollLeft >= fin ? 0 : pista.scrollLeft + ancho, behavior: 'smooth' });
+      };
+      var parar = function () { quieta = Date.now() + 6000; };
+      ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(function (ev) { pista.addEventListener(ev, parar, { passive: true }); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { enVista = es[0].isIntersecting; }, { threshold: 0.5 }).observe(pista);
+      setInterval(paso, 3200);
+    }
   }
 
   /* formulario y opiniones de ficha.js a su lugar */
