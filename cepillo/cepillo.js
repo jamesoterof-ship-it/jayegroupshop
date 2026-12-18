@@ -26,16 +26,21 @@
   /* HÉROE · el producto solo y grande (James 18-12: «una imagen de héroe bien bacana del producto, esa es la entrada»;
      plano cambiado a producto-solo con su «Sí, apruebo»). Titular arriba, sobre el fondo limpio de la foto;
      al bajar, el cepillo se acerca un poco y el titular sube. */
-  html.push('<section class="cp-heroe" data-sec="heroe:producto-solo">'
+  /* 18-12 James «Sí, ponlo»: en celular, la ventana de dropipay.com/es/wallets con la foto: «ADIÓS AL» y «FRIZZ» gigantes
+     con el cepillo asomando en una ventana entre las dos líneas; al bajar la ventana crece hasta mostrar la foto entera,
+     las líneas se separan, y aparecen el titular, el precio y el botón. En computador queda la foto al lado del texto. */
+  html.push('<section class="cp-heroe" data-sec="heroe:producto-solo"><div class="cp-escenario">'
     + '<img class="cp-heroe__foto" src="' + esc(H.img) + '" alt="' + esc(H.alt) + '" width="900" height="1350" fetchpriority="high">'
     + '<div class="cp-heroe__velo" aria-hidden="true"></div>'
+    + '<p class="cp-gigante" aria-hidden="true"><span class="cp-gigante__a">Adiós al</span><span class="cp-gigante__hueco"></span><span class="cp-gigante__b">frizz</span></p>'
+    + '<p class="cp-desliza" aria-hidden="true">Desliza</p>'
     + '<div class="cp-heroe__txt">'
     + (RS.length ? '<p class="cp-nota"><span aria-hidden="true">★★★★★</span> ' + prom.toFixed(1).replace('.', ',') + ' · ' + RS.length + ' opiniones</p>' : '')
     + '<p class="cp-rot cp-rot--claro">' + esc(H.rotulo) + '</p>'
     + '<h1 class="cp-h1"><span>' + esc(H.l1) + '</span><span>' + esc(H.l2) + '</span></h1>'
     + '<p class="cp-heroe__frase">' + esc(H.frase) + '</p></div>'
     + '<div class="cp-heroe__pie"><p class="cp-pastilla">Desde <b>' + mx(uno.precio) + '</b> · pagas al recibir</p>' + btn('Lo quiero') + '</div>'
-    + '</section>');
+    + '</div></section>');
 
   /* 1 · ELEMENTO INTERACTIVO · pista horizontal que se desliza con el dedo */
   var R = P.recorrido;
@@ -158,11 +163,22 @@
     }); }, { threshold: 0.35 }).observe(vid);
   } else if (vid) vid.setAttribute('controls', '');
 
-  /* héroe: al bajar, el cepillo se acerca un poco y el titular sube (--e va de 0 a 1 en la primera pantalla) */
+  /* héroe en celular: la ventana de la foto crece con el scroll. --e va de 0 (ventana chica entre «ADIÓS AL» y «FRIZZ»)
+     a 1 (foto entera); --t trae el titular, el precio y el botón. En computador (≥900 px) o con movimiento reducido: abierta. */
+  var foto = heroe && heroe.querySelector('.cp-heroe__foto'), hueco = heroe && heroe.querySelector('.cp-gigante__hueco');
   var abrir = function () {
-    if (!heroe || calma) return;
-    var e = Math.max(0, Math.min(1, (window.scrollY || 0) / Math.max(1, heroe.offsetHeight)));
+    if (!heroe || !foto) return;
+    if (calma || innerWidth >= 900) { foto.style.clipPath = ''; heroe.style.setProperty('--e', '1'); heroe.style.setProperty('--t', '1'); heroe.classList.add('cp-heroe--abierto'); return; }
+    var r = heroe.getBoundingClientRect(), largo = Math.max(1, heroe.offsetHeight - innerHeight);
+    var p = Math.max(0, Math.min(1, -r.top / largo));
+    var t = Math.min(1, p / 0.6), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   /* entra y sale suave */
+    var esc0 = heroe.querySelector('.cp-escenario').getBoundingClientRect(), hr = hueco.getBoundingClientRect();
+    var W = esc0.width, Hh = esc0.height, x0 = hr.left - esc0.left, y0 = hr.top - esc0.top, w0 = hr.width, h0 = hr.height;
+    var rad = (Math.min(w0, h0) / 2) * (1 - e);
+    foto.style.clipPath = 'inset(' + (y0 * (1 - e)) + 'px ' + ((W - x0 - w0) * (1 - e)) + 'px ' + ((Hh - y0 - h0) * (1 - e)) + 'px ' + (x0 * (1 - e)) + 'px round ' + rad + 'px)';
     heroe.style.setProperty('--e', e.toFixed(3));
+    heroe.style.setProperty('--t', Math.max(0, Math.min(1, (p - 0.55) / 0.3)).toFixed(3));
+    heroe.classList.toggle('cp-heroe--abierto', p > 0.6);
   };
 
   /* frases que se encienden letra por letra al bajar */
