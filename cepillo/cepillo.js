@@ -111,7 +111,7 @@
     + K.filas.map(function (f) { return '<tr><td>' + esc(f) + '</td><td class="cp-tabla__nos"><span class="cp-si" aria-label="Sí">✓</span></td><td><span class="cp-no" aria-label="No">✕</span></td></tr>'; }).join('')
     + '</tbody></table></div></section>');
 
-  html.push('<section class="cp-c bloque resenas" data-sec="resenas:comun"><div class="cp-envoltura"><p class="cp-rot">Opiniones</p><h2 class="cp-h2">Opiniones de quienes ya lo usan</h2><div id="cpRes"></div></div></section>');
+  html.push('<section class="cp-c bloque resenas" data-sec="resenas:comun"><div class="cp-envoltura"><p class="cp-rot">Opiniones</p><h2 class="cp-h2">Opiniones de quienes ya lo usan</h2><div id="mxResFicha"></div></div></section>');
 
   html.push('<section class="cp-c bloque" data-sec="garantia:comun"><div class="cp-envoltura cp-garantia" data-rev><p class="cp-garantia__sello"><b>30</b>días</p><div><p class="cp-rot">Compras sin riesgo</p><h2 class="cp-h2">Garantía de 30 días</h2>'
     + '<p class="cp-txt">Te garantizamos que funciona como lo describe esta página; si no, te lo cambiamos sin costo. Si llega dañado por el envío o no es lo que pediste, avísanos en las primeras 48 horas, con una foto, y te lo reponemos.</p></div></div>'
@@ -225,7 +225,7 @@
 
   /* formulario y opiniones de ficha.js a su lugar */
   var llevar = function () {
-    var f = $('pedir'), d = $('cpForm'), r = $('resenas'), dr = $('cpRes'), ok = true;
+    var f = $('pedir'), d = $('cpForm'), r = $('resenas'), dr = $('mxResFicha'), ok = true;
     if (f && d) { if (f.parentNode !== d) d.appendChild(f); } else ok = false;
     if (r && dr) { if (r.parentNode !== dr) dr.appendChild(r); } else ok = false;
     return ok;
