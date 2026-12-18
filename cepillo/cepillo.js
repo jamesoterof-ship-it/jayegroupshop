@@ -23,17 +23,21 @@
   var prom = RS.length ? RS.reduce(function (a, r) { return a + (+r.estrellas || 5); }, 0) / RS.length : 0;
   var H = P.heroe, html = [];
 
-  /* HÉROE · video a pantalla completa de fondo, titular encima */
-  html.push('<section class="cp-heroe" data-sec="heroe:video-fondo">'
+  /* HÉROE · video de fondo que se abre al bajar (James 18-12, referencia dropipay.com/es/wallets):
+     «LACIO» gigante con una ventana entre las letras; al bajar la ventana crece hasta cubrir la pantalla, las letras se
+     abren a los lados, el video se desenfoca y queda de fondo del titular, el precio y el botón. */
+  html.push('<section class="cp-heroe" data-sec="heroe:video-fondo"><div class="cp-escenario">'
     + '<video class="cp-heroe__video" autoplay muted loop playsinline preload="metadata" poster="' + esc(H.poster) + '" aria-label="' + esc(H.alt) + '"><source src="' + esc(H.video) + '" type="video/mp4"></video>'
     + '<div class="cp-heroe__velo" aria-hidden="true"></div>'
+    + '<p class="cp-gigante" aria-hidden="true"><span class="cp-gigante__a">LA</span><span class="cp-gigante__hueco"></span><span class="cp-gigante__b">CIO</span></p>'
+    + '<p class="cp-desliza" aria-hidden="true">Desliza</p>'
     + '<div class="cp-heroe__txt">'
     + (RS.length ? '<p class="cp-nota"><span aria-hidden="true">★★★★★</span> ' + prom.toFixed(1).replace('.', ',') + ' · ' + RS.length + ' opiniones</p>' : '')
     + '<p class="cp-rot cp-rot--claro">' + esc(H.rotulo) + '</p>'
     + '<h1 class="cp-h1"><span>' + esc(H.l1) + '</span><span>' + esc(H.l2) + '</span></h1>'
     + '<p class="cp-heroe__frase">' + esc(H.frase) + '</p></div>'
     + '<div class="cp-heroe__pie"><p class="cp-pastilla">Desde <b>' + mx(uno.precio) + '</b> · pagas al recibir</p>' + btn('Lo quiero') + '</div>'
-    + '<a class="cp-bajar" href="#cpRecorrido" aria-label="Ver más">↓</a></section>');
+    + '</div></section>');
 
   /* 1 · ELEMENTO INTERACTIVO · pista horizontal que se desliza con el dedo */
   var R = P.recorrido;
@@ -51,20 +55,25 @@
   html.push('<section class="cp-sec cp-sec--blanca cp-linea" data-sec="recorrido-guiado:linea-tiempo"><div class="cp-envoltura">'
     + '<div data-rev>' + cab(U.rotulo, U.titulo) + '</div>'
     + '<div class="cp-linea__eje" id="cpEje"><i class="cp-linea__llena" id="cpLlena"></i>'
-    + U.hitos.map(function (h, i) { return '<div class="cp-hito" data-rev><span class="cp-hito__n">' + (i + 1) + '</span><b>' + esc(h[0]) + '</b><p>' + esc(h[1]) + '</p></div>'; }).join('')
+    + U.hitos.map(function (h, i) {
+        /* paso 2 «Elige el calor»: panel con las 5 luces del cepillo prendiéndose solas (Dropi 22603: 130 a 200 °C) */
+        var panel = i === 1 ? '<div class="cp-panel" aria-hidden="true"><span class="cp-panel__luces"><i></i><i></i><i></i><i></i><i></i></span>'
+          + '<span class="cp-panel__temp"><b id="cpTemp">130</b> °C</span><span class="cp-panel__pelo" id="cpPelo">Cabello fino</span></div>' : '';
+        return '<div class="cp-hito" data-rev><span class="cp-hito__n">' + (i + 1) + '</span><b>' + esc(h[0]) + '</b><p>' + esc(h[1]) + '</p>' + panel + '</div>';
+      }).join('')
     + '</div></div></section>');
 
   /* 3 · BENEFICIOS REVELADOS · lista con marca, sin tarjetas */
   var B = P.beneficios;
   html.push('<section class="cp-sec cp-beneficios" data-sec="beneficios:lista-marcada"><div class="cp-envoltura">'
-    + '<div data-rev>' + cab(B.rotulo, B.titulo) + '</div><ul class="cp-marcas">'
+    + '<div><p class="cp-rot">' + esc(B.rotulo) + '</p><h2 class="cp-h2" data-enciende>' + esc(B.titulo) + '</h2></div><ul class="cp-marcas">'
     + B.lista.map(function (x) { return '<li data-rev><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('')
     + '</ul></div></section>');
 
   /* 4 · CIERRE · franja con titular, precio y botón */
   var C = P.cierre;
-  html.push('<section class="cp-sec cp-cierre" data-sec="cierre:cierre-cta"><div class="cp-envoltura" data-rev>'
-    + '<h2 class="cp-h2">' + esc(C.titulo) + '</h2><p class="cp-cierre__precio">Desde <b>' + mx(uno.precio) + '</b> <s>' + mx(uno.antes) + '</s></p>'
+  html.push('<section class="cp-sec cp-cierre" data-sec="cierre:cierre-cta"><div class="cp-envoltura">'
+    + '<h2 class="cp-h2" data-enciende>' + esc(C.titulo) + '</h2><p class="cp-cierre__precio">Desde <b>' + mx(uno.precio) + '</b> <s>' + mx(uno.antes) + '</s></p>'
     + '<p class="cp-cierre__frase">' + esc(C.frase) + '</p>' + btn('Quiero mi cepillo', 'cp-btn--claro') + '</div></section>');
 
   /* ===== FICHA COMÚN DE LA TIENDA (orden de siempre) ===== */
@@ -135,18 +144,69 @@
     setTimeout(function () { vistos.forEach(function (el) { el.classList.add('cp-ver'); }); }, 7000);
   }
 
-  /* video del héroe: parallax suave del titular; el video se pausa fuera de pantalla */
-  var heroe = raiz.querySelector('.cp-heroe'), vid = raiz.querySelector('.cp-heroe__video'), txt = raiz.querySelector('.cp-heroe__txt');
+  /* video del héroe: se pausa fuera de pantalla (con movimiento reducido queda quieto y ya abierto) */
+  var heroe = raiz.querySelector('.cp-heroe'), vid = raiz.querySelector('.cp-heroe__video');
   if (vid) {
     if (calma) { vid.removeAttribute('autoplay'); vid.pause(); }
     else if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else vid.pause(); }); }).observe(heroe);
+  }
+
+  /* la ventana del video crece con el scroll: --e va de 0 (ventana chica entre las letras) a 1 (video a pantalla completa) */
+  var hueco = raiz.querySelector('.cp-gigante__hueco');
+  var abrir = function () {
+    if (!heroe || !vid) return;
+    var r = heroe.getBoundingClientRect(), largo = Math.max(1, heroe.offsetHeight - innerHeight);
+    var p = calma ? 1 : Math.max(0, Math.min(1, -r.top / largo));
+    var t = Math.min(1, p / 0.62), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   /* entra y sale suave */
+    var W = innerWidth, Hh = innerHeight;
+    var hr = hueco ? hueco.getBoundingClientRect() : { width: W * 0.16, height: Hh * 0.22 };
+    var esc0 = heroe.querySelector('.cp-escenario').getBoundingClientRect();
+    var w0 = hr.width || W * 0.16, h0 = hr.height || Hh * 0.22;
+    var x0 = (hr.left || (W - w0) / 2) - esc0.left, y0 = (hr.top || (Hh - h0) / 2) - esc0.top;
+    var top = y0 * (1 - e), left = x0 * (1 - e), der = (W - x0 - w0) * (1 - e), abajo = (Hh - y0 - h0) * (1 - e);
+    var rad = (Math.min(w0, h0) / 2) * (1 - e);
+    vid.style.clipPath = 'inset(' + top + 'px ' + der + 'px ' + abajo + 'px ' + left + 'px round ' + rad + 'px)';
+    heroe.style.setProperty('--e', e.toFixed(3));
+    heroe.style.setProperty('--t', Math.max(0, Math.min(1, (p - 0.6) / 0.25)).toFixed(3));
+    heroe.classList.toggle('cp-heroe--fondo', p > 0.62);
+  };
+
+  /* frases que se encienden letra por letra al bajar */
+  var frases = [].slice.call(raiz.querySelectorAll('[data-enciende]'));
+  frases.forEach(function (h) {
+    var txtF = h.textContent; h.setAttribute('aria-label', txtF);
+    h.innerHTML = txtF.split(' ').map(function (pal) {
+      return '<span class="cp-pal" aria-hidden="true">' + pal.split('').map(function (l) { return '<i>' + esc(l) + '</i>'; }).join('') + '</span>';
+    }).join(' ');
+    h._l = [].slice.call(h.querySelectorAll('i'));
+  });
+  var encender = function () {
+    frases.forEach(function (h) {
+      var r = h.getBoundingClientRect();
+      var f = calma ? 1 : Math.max(0, Math.min(1, (innerHeight * 0.92 - r.top) / (innerHeight * 0.5)));
+      var n = Math.round(f * h._l.length);
+      h._l.forEach(function (l, k) { l.classList.toggle('on', k < n); });
+    });
+  };
+
+  /* panel de las 5 luces: se prenden solas, como en el cepillo (130 · 145 · 160 · 175 · 200 °C) */
+  var temp = $('cpTemp'), pelo = $('cpPelo'), panel = raiz.querySelector('.cp-panel');
+  if (panel) {
+    var NIV = [[130, 'Cabello fino'], [145, 'Cabello delgado'], [160, 'Cabello teñido'], [175, 'Ondulado'], [200, 'Grueso o rizado']], nv = 0;
+    var luces = panel.querySelectorAll('.cp-panel__luces i');
+    var paso = function () {
+      for (var k = 0; k < luces.length; k++) luces[k].classList.toggle('on', k <= nv);
+      temp.textContent = NIV[nv][0]; pelo.textContent = NIV[nv][1];
+      nv = (nv + 1) % NIV.length;
+    };
+    paso(); if (!calma) setInterval(paso, 1400);
   }
 
   /* línea de tiempo: la línea se llena al bajar; pista: puntos que siguen al dedo */
   var eje = $('cpEje'), llena = $('cpLlena'), pista = $('cpPista'), puntos = $('cpPuntos');
   var mirar = function () {
     var y = window.scrollY || 0;
-    if (txt && !calma && y < innerHeight) txt.style.transform = 'translateY(' + (y * 0.25) + 'px)';
+    abrir(); encender();
     if (eje && llena) { var r = eje.getBoundingClientRect(); var f = (innerHeight * 0.7 - r.top) / Math.max(1, r.height); llena.style.transform = 'scaleY(' + Math.max(0, Math.min(1, f)) + ')'; }
     var form = $('pedir'), pie = document.querySelector('footer.pie');
     var enF = form ? (function (q) { return q.top < innerHeight && q.bottom > 0; })(form.getBoundingClientRect()) : false;
