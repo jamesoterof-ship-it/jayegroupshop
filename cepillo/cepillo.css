@@ -35,36 +35,44 @@ body.mx-p.p-cep {
 [data-rev] { opacity: 0; transform: translateY(28px); transition: opacity .4s ease, transform .4s cubic-bezier(.2,.8,.2,1); }
 [data-rev].cp-ver { opacity: 1; transform: none; }
 
-/* ---------- HÉROE · video de fondo que se abre al bajar (James 18-12, referencia dropipay wallets) ----------
-   La sección mide 230svh; adentro, un escenario fijo de una pantalla. --e (0→1) abre la ventana del video y separa
-   las letras; --t (0→1) trae el titular, el precio y el botón encima del video ya desenfocado. */
-.cp-heroe { position: relative; height: 230svh; color: #FFFFFF; background: #000000; --e: 0; --t: 0; }
-.cp-escenario { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; }
-.cp-heroe__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; clip-path: inset(40% 42% 40% 42% round 999px);
-  transition: filter .6s ease; will-change: clip-path; }
-.cp-heroe--fondo .cp-heroe__video { filter: blur(5px) brightness(.8); }
-.cp-heroe__velo { position: absolute; inset: 0; z-index: -1; opacity: var(--t);
-  background: linear-gradient(180deg, rgba(131,24,67,.78) 0%, rgba(131,24,67,.35) 45%, rgba(131,24,67,.82) 100%); }
-.cp-gigante { position: absolute; left: 0; right: 0; top: 50%; margin: 0; transform: translateY(-50%); display: flex; align-items: center; justify-content: center;
-  font: 700 clamp(56px, 17vw, 220px)/1 'Cinzel', Georgia, serif; letter-spacing: -.02em; color: #FFFFFF; pointer-events: none; z-index: 1;
-  text-shadow: 0 0 18px rgba(255,255,255,.55), 0 0 46px rgba(236,72,153,.45); opacity: calc(1 - var(--e) * 1.15); }
-.cp-gigante__a { transform: translateX(calc(var(--e) * -70vw)); }
-.cp-gigante__b { transform: translateX(calc(var(--e) * 70vw)); }
-.cp-gigante__hueco { display: inline-block; width: .5em; height: 1.45em; margin: 0 .06em; flex: 0 0 auto; }
-.cp-desliza { position: absolute; left: 0; right: 0; bottom: 22px; margin: 0; text-align: center; font: 600 12px/1 'Josefin Sans', sans-serif; letter-spacing: .3em; text-transform: uppercase;
-  color: #F9A8D4; opacity: calc(1 - var(--e) * 3); animation: cpBaja2 1.8s ease-in-out infinite; }
-@keyframes cpBaja2 { 50% { transform: translateY(6px); } }
-.cp-heroe__txt, .cp-heroe__pie { opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 30px)); }
-.cp-heroe:not(.cp-heroe--fondo) .cp-heroe__txt, .cp-heroe:not(.cp-heroe--fondo) .cp-heroe__pie { pointer-events: none; }
-.cp-heroe__txt { padding: 96px 22px 0; }
-.cp-nota { margin: 0 0 12px; font: 600 15px/1.2 'Josefin Sans', sans-serif; }
+/* ---------- HÉROE · el producto solo y grande (James 18-12, plano producto-solo) ----------
+   La foto llena la pantalla; su tercio de arriba es fondo limpio y ahí va el titular. --e (0→1 al bajar la primera
+   pantalla) acerca un poco el cepillo y sube el titular. En computador la foto va a la derecha y el texto a la izquierda. */
+.cp-heroe { position: relative; min-height: calc(100svh - 92px); display: flex; flex-direction: column; justify-content: space-between;
+  color: #FFFFFF; background: #831843; overflow: hidden; isolation: isolate; --e: 0; }
+.cp-heroe__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; z-index: -2;
+  transform: scale(calc(1 + var(--e) * .08)); transform-origin: 50% 70%; will-change: transform; }
+.cp-heroe__velo { position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 72%, rgba(0,0,0,.5) 100%); }
+.cp-heroe__txt { padding: 26px 22px 0; transform: translateY(calc(var(--e) * -40px)); opacity: calc(1 - var(--e) * 1.2); }
+.cp-nota { margin: 0 0 10px; font: 600 15px/1.2 'Josefin Sans', sans-serif; }
 .cp-nota span { color: #F9A8D4; letter-spacing: .08em; }
-.cp-h1 { margin: 0; font: 700 clamp(52px, 16vw, 112px)/.92 'Cinzel', Georgia, serif; letter-spacing: .01em; text-shadow: 0 4px 24px rgba(131,24,67,.45); }
+.cp-h1 { margin: 0; font: 700 clamp(40px, 11.5vw, 96px)/.95 'Cinzel', Georgia, serif; letter-spacing: .01em; text-shadow: 0 0 22px rgba(236,72,153,.45), 0 4px 24px rgba(0,0,0,.45); }
 .cp-h1 span { display: block; animation: cpEntra .9s cubic-bezier(.2,.8,.2,1) both; }
 .cp-h1 span + span { font-size: .52em; color: #F9A8D4; animation-delay: .25s; }
 @keyframes cpEntra { from { opacity: 0; transform: translateY(.4em); letter-spacing: .12em; } to { opacity: 1; transform: none; } }
-.cp-heroe__frase { max-width: 30ch; margin: 18px 0 0; font: 400 19px/1.45 'Josefin Sans', sans-serif; }
-.cp-heroe__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 0 22px 54px; }
+.cp-heroe__frase { max-width: 30ch; margin: 12px 0 0; font: 400 17px/1.4 'Josefin Sans', sans-serif; text-shadow: 0 2px 12px rgba(0,0,0,.55); }
+.cp-heroe__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 0 22px 30px; }
+@media (min-width: 900px) {
+  .cp-heroe { min-height: 640px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; align-items: center;
+    background: radial-gradient(circle at 75% 50%, #EC4899 0%, #831843 42%, #000000 130%); }
+  .cp-heroe__foto { position: relative; inset: auto; grid-column: 2; grid-row: 1 / span 2; width: 100%; height: 100%; max-height: 92vh; object-fit: contain; object-position: 50% 100%; z-index: 0;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 55%, #000000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 55%, #000000 55%, transparent 100%); }
+  .cp-heroe__velo { display: none; }
+  .cp-heroe__txt { grid-column: 1; grid-row: 1; padding: 64px 32px 0 max(32px, calc((100vw - 1200px) / 2 + 20px)); }
+  .cp-heroe__pie { grid-column: 1; grid-row: 2; justify-content: flex-start; padding: 24px 32px 64px max(32px, calc((100vw - 1200px) / 2 + 20px)); }
+  .cp-heroe__frase { font-size: 20px; }
+}
+
+/* ---------- 3 · VIDEO · bloque horizontal con el texto al lado ---------- */
+.cp-video { background: #831843; color: #FFFFFF; }
+.cp-video .cp-h2 { color: #FFFFFF; }
+.cp-video .cp-rot { color: #F9A8D4; }
+.cp-video .cp-txt { color: #FBCFE8; }
+.cp-video__caja { display: grid; gap: 26px; align-items: center; }
+.cp-video__marco { border-radius: 22px; overflow: hidden; background: #000000; box-shadow: 0 24px 50px rgba(0,0,0,.35), 0 0 0 1px rgba(249,168,212,.25); }
+.cp-video__v { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (min-width: 900px) { .cp-video__caja { grid-template-columns: 1.4fr 1fr; gap: 48px; } }
 .cp-pastilla { margin: 0; padding: 11px 16px; border-radius: 999px; background: rgba(255,255,255,.18); backdrop-filter: blur(8px); font: 400 15px/1.2 'Josefin Sans', sans-serif; }
 .cp-pastilla b { font-weight: 700; font-size: 19px; color: #F9A8D4; }
 
@@ -187,8 +195,7 @@ body.mx-p.p-cep {
 
 @media (prefers-reduced-motion: reduce) {
   [data-rev] { opacity: 1; transform: none; transition: none; }
-  .cp-h1 span, .cp-desliza { animation: none; }
-  .cp-heroe { height: auto; }
-  .cp-escenario { position: relative; }
+  .cp-h1 span { animation: none; }
+  .cp-heroe__foto, .cp-heroe__txt { transform: none; opacity: 1; }
   .cp-linea__llena { transform: scaleY(1); }
 }

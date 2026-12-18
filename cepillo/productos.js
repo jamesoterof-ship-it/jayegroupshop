@@ -49,12 +49,19 @@ window.PRECIOS_APROBADOS = [649, 749, 899, 584, 674, 809];
 
 /* Textos de la página. Ángulo A de la ficha: "lacio sin plancha". */
 window.PAGINA = {
+  /* 18-12 James: «dejarle una imagen de héroe bien bacana del producto», el video «más abajo como una sección normal»
+     y «esa palabra lacio no me cuadra, pon otra cosa». */
   heroe: {
-    video: 'img/cep-heroe.mp4?v=1', poster: 'img/cep-heroe-poster.webp?v=1',
-    alt: 'El cepillo alaciador pasando por un mechón de cabello que queda lacio',
+    img: 'img/cep-heroe.webp?v=1',    alt: 'Cepillo alaciador negro con un mechón de cabello liso y brillante pasando entre sus dientes',
     rotulo: 'Nuevo en México · Belleza',
-    l1: 'Lacio', l2: 'sin plancha.',
+    l1: 'Adiós al frizz', l2: 'sin plancha.',
     frase: 'Cepillas y alacias al mismo tiempo. Sin pinzas, sin jalones y sin quemarte los dedos.',
+  },
+  video: {
+    src: 'img/cep-video.mp4?v=1', poster: 'img/cep-video-poster.webp?v=1',
+    alt: 'Una mujer se pasa el cepillo alaciador por el cabello y queda liso y con brillo',
+    rotulo: 'Míralo en acción', titulo: 'Una pasada y el mechón queda liso',
+    texto: 'Lo pasas como un cepillo normal, de la raíz a las puntas. Los dientes calientes desenredan y alacian al mismo tiempo, y el cabello queda suelto, con movimiento.',
   },
   recorrido: {
     rotulo: 'Para todo tipo de cabello', titulo: 'De la mañana con frizz al cabello que brilla',
