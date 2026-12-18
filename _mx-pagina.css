@@ -286,7 +286,9 @@ body.mx-p { background: var(--mx-bg); color: var(--mx-fg); font-family: var(--mx
 body.mx-p #prod > *:not(#pedir) { display: none !important; }
 body.mx-p .stickycta { display: none !important; }
 /* 18-12 James: WhatsApp siempre visible en todas las páginas de México (la tienda lo apagaba con la barra de arriba, que aquí va escondida) */
-body.mx-p a.wa { opacity: 1 !important; pointer-events: auto !important; z-index: 41; }
+body.mx-p a.wa { opacity: 1 !important; pointer-events: auto !important; z-index: 41; bottom: 84px; }
+/* 18-12 James: como en cucarachas, el botón fijo de abajo va de lado a lado y WhatsApp queda encima de él */
+body.mx-p .cp-fijo, body.mx-p .bq-fijo, body.mx-p .rd-fijo { right: 12px; }
 
 /* 05-11 James "las reseñas igual a las demás páginas" (Brain y Chile, "RESENAS como NAD+"): la sección #resenas de ficha.js
    se muda a #mxResFicha y lleva las mismas reglas que Brain, con los colores de cada página (variables --mx-*). */
